@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Quick and Fast</title>
+  <link rel="stylesheet" href="style.css">
+  </head>
+<body>
+<header>
+  <h1>🍔 Quick and Fast</h1>
+</header>
+<section class="hero">
+  <h1>Order Your Favorite Food</h1>
+  <p>Pizza, Burgers, Hotdogs & More</p>
+</section>
+<section class="menu">
+  <div class="card">
+    <div class="emoji">🍕</div>
+    <h3>Pizza</h3>
+    <p>BIF30000</p>
+    <button onclick="addToCart('Pizza',30000)">Add</button>
+  </div>
+  <div class="card">
+    <div class="emoji">🍔</div>
+    <h3>Burger</h3>
+    <p>BIF20000</p>
+    <button onclick="addToCart('Burger',20000)">Add</button>
+  </div>
+  <div class="card">
+    <div class="emoji">🌭</div>
+    <h3>Hotdog</h3>
+    <p>BIF10000</p>
+    <button onclick="addToCart('Hotdog',10000)">Add</button>
+  </div>
+  <div class="card">
+    <div class="emoji">🥚</div>
+    <h3>Egg Roll</h3>
+    <p>BIF10000</p>
+    <button onclick="addToCart('Egg Roll',10000)">Add</button>
+
+  </div>
+  <div class="card">
+    <h3>Chicken</h3>
+    <p>BIF100000</p>
+    <button onclick="addToCart('chicken',100000)">add</button>
+  </div>
+  <div class="card">
+    <h3>Salad</h3>
+    <p>BIF25000</p>
+    <button onclick="addToCart('Salad',25000)">add</button>
+  </div>
+  </section>
+<div class="cart">
+  <h2>🛒 Cart</h2>
+  <ul id="cartList"></ul>
+  <h3 id="total">Total: BIF0</h3>
+  <button class="checkout" onclick="checkout()">Checkout</button>
+</div>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script>
+  let cart = [];
+  function addToCart(name, price) {
+    cart.push({name, price});
+    renderCart();
+  }
+  function renderCart() {
+    let list = document.getElementById('cartList');
+    let total = 0;
+    list.innerHTML = '';
+    cart.forEach(item => {
+      total += item.price;
+      let li = document.createElement('li');
+      li.textContent = item.name + ' - BIF' + item.price;
+      list.appendChild(li);
+    });
+    document.getElementById('total').textContent = 'Total: BIF' + total;
+  }
+  function checkout() {
+    alert('Order placed successfully!');
+    cart = [];
+    renderCart();
+  }
+  </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.o/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCc0hgQ9V-ZxFI_xr4CBxEaBlA930EhQ0M",
+  authDomain: "quifast-6ae77.firebaseapp.com",
+  projectId: "quifast-6ae77",
+  storageBucket: "quifast-6ae77.firebasestorage.app",
+  messagingSenderId: "679405191726",
+  appId: "1:679405191726:web:187484f90457af45a115bf",
+  measurementId: "G-CTLDPELFFY"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+console.log("Firebase connected:", app);
+
+// Initialize Firebase
+const db = firebase.firestore();
+</script>
+<script type="module">
+  import { collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  
+  document.getElementById("testDB").addEventListener("click", async () => {
+    try {
+      // This writes data to Firestore
+      const docRef = await addDoc(collection(db, "test"), {
+        message: "Quifast DB works!",
+        timestamp: new Date(),
+        location: "Bujumbura"
+      });
+      console.log("✅ WRITE SUCCESS. Doc ID:", docRef.id);
+      // This reads data back from Firestore
+      const querySnapshot = await getDocs(collection(db, "test"));
+      console.log("✅ READ SUCCESS. Documents found:", querySnapshot.size);
+      
+      alert("Database works! Check Console F12 + Firebase");
+    } catch (e) {
+      console.error("❌ DATABASE FAILED:", e);
+      alert("Error: " + e.message);
+    }
+  });
+</script>
+<script type="module">
+  import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  //
+  document.getElementById("testDB").addEventListener("click", async () => {
+    try {
+      const docRef = await addDoc(collection(db, "users"), 
+      {name: "Test User",
+        email: "test@quifast.com",
+        createdAt: new Date()
+      });
+      console.log("Document written with ID: ", docRef.id);
+      alert("Saved to database! Check Firebase Console");
+    } catch (e) {
+      console.error("Error adding document: ", e);
+    }
+  });
+</script>
+<script src="script.js"></script>
+</body>
+</html>
+<html>
+<head>
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    You need it We pack it!
+  </h1>
+</body>
+</html>
